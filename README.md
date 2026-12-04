@@ -1,5 +1,6 @@
 # MarketPulse IN
 https://marketpulse-in.onrender.com
+
 A TradingView-inspired market dashboard for Indian and global markets. Track NSE stocks and ETFs, US stocks, crypto, forex and commodities, with candlestick charts, technical indicators, 52-week stats, a watchlist, a portfolio and price alerts.
 
 Built with **Flask** and **yfinance**. No database and no frontend build step.
