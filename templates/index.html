@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MarketPulse IN</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('mp_theme')||'dark'}catch(e){}</script>
+<link rel="stylesheet" href="/static/css/style.css"></head><body>
+<div class="bg"><i></i><i></i><i></i></div>
+<header class="top">
+<div class="brand"><span class="logo">▲</span><b>MarketPulse</b><em>IN</em></div>
+<label class="search"><span>⌕</span><input id="q" placeholder="Search stocks, crypto, forex…  ( / )" autocomplete="off" aria-label="Search"></label>
+<div class="status"><span id="dot" class="dot"></span><span id="asof">Loading…</span></div>
+<button id="refresh" class="icon" title="Refresh now" aria-label="Refresh">⟳</button>
+<button id="theme" class="icon" title="Toggle theme (t)" aria-label="Toggle theme">◐</button>
+</header>
+<div class="ticker" id="ticker" aria-label="Indices"></div>
+<nav class="tabs" id="tabs"><button data-tab="markets" class="on">📊 Markets</button><button data-tab="portfolio">💼 Portfolio</button><button data-tab="news">📰 News</button></nav>
+<main>
+<section id="tab-markets" class="tab on">
+<div class="movers"><div><h3>🔥 Top gainers</h3><div id="gainers" class="cards"></div></div><div><h3>🧊 Top losers</h3><div id="losers" class="cards"></div></div></div>
+<div class="panel">
+<div class="chips" id="gchips"></div><div class="chips" id="schips"></div>
+<div class="bar"><div class="chips" id="pchips"></div>
+<select id="signal" aria-label="Signal"><option value="all">All signals</option><option value="buy">Buy</option><option value="sell">Sell</option><option value="hold">Hold</option></select>
+<select id="sort" aria-label="Sort"><option value="chg-desc">Change ↓</option><option value="chg-asc">Change ↑</option><option value="price-desc">Price ↓</option><option value="rsi-asc">RSI ↑</option><option value="rsi-desc">RSI ↓</option><option value="vol-desc">Volume ↓</option><option value="name">Name A–Z</option></select>
+<button id="csv" class="btn">⭳ CSV</button></div>
+<div class="tw"><table><thead><tr><th></th><th>Name</th><th>Price</th><th>Change</th><th class="hm">RSI</th><th>Signal</th><th class="hm">Avg vol (3m)</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p id="empty" class="muted" hidden>No matches. Try clearing a filter.</p>
+</div></section>
+<section id="tab-portfolio" class="tab"><div class="panel">
+<div class="pform"><input id="pn" list="names" placeholder="Name (e.g. TCS)"><datalist id="names"></datalist><input id="pq" type="number" min="1" placeholder="Qty"><input id="pb" type="number" min="0" step="any" placeholder="Buy price"><button id="padd" class="btn pri">+ Add</button></div>
+<div id="psum" class="sums"></div>
+<div class="tw"><table><thead><tr><th>Name</th><th>Qty</th><th>Buy</th><th>Now</th><th>P&amp;L</th><th></th></tr></thead><tbody id="pbody"></tbody></table></div>
+<p class="muted">Totals are per currency and skip holdings without a live price.</p></div></section>
+<section id="tab-news" class="tab"><div class="panel" id="nbody">Loading…</div></section>
+</main>
+<footer>Data from Yahoo Finance, may be delayed. Signals are simple RSI/momentum rules, not investment advice.</footer>
+<div id="scrim"></div>
+<aside id="drawer" class="drawer" aria-hidden="true"><button class="x close" id="dclose" aria-label="Close">✕</button><div id="dbody"></div></aside>
+<div id="toast" role="status"></div>
+<script id="universe-data" type="application/json">{{ universe|tojson }}</script>
+<script src="/static/js/app.js"></script>
+</body></html>
